@@ -24,8 +24,8 @@ client review, and each trap in
 ## Install as a plugin
 
 - Claude Code: `/plugin install gavasheli-3dsmax-bridge --marketplace ivanegavashelishvili-cloud/gavasheli-3dsmax-bridge`
-- Claude app: download `gavasheli-3dsmax-bridge.plugin` from the Releases page (or zip this repository) and add it
-  under Plugins › Add › Upload plugin.
+- Claude app: download [`dist/gavasheli-3dsmax-bridge.plugin`](dist/gavasheli-3dsmax-bridge.plugin) (also attached to each
+  release) and add it under Plugins › Add › Upload plugin.
 
 The plugin holds both skills, the bridge script and the icon.
 
@@ -86,8 +86,9 @@ The plugin holds both skills, the bridge script and the icon.
 | Bridge | Daily use, 3ds Max 2021/2022/2026 |
 | `lib_build.ms` (13 helpers) | `tests/lib_selftest.ms`, 3ds Max 2022.1, all pass |
 | `lib_shell.ms` | Functions taken from scripts that built real scenes; `shFitToOpening` is a generalised version of a tested door-fitting function and has not been run in this form |
-| `plan_to_shell.py` | Wall mesh verified closed and manifold in Python on test plans; its MAXScript uses the tested functions, but the generated file has not been run in 3ds Max yet (the original generator was lost; this is a rewrite) |
-| `cad_setup.ms`, `scene_checks.ms`, `layers_sort.ms` | Assembled from calls used in real scenes; not yet run as standalone files |
+| `plan_to_shell.py` | `example_plan.json` built in 3ds Max 2022.1 + Corona 14 in 0.2 s: walls closed (0 open edges, 0 loose vertices), slab, 3 ceilings, floors, skirting, 4 tile walls, 3 windows |
+| `layers_sort.ms`, `scene_checks.ms` | Run in 3ds Max 2022.1 on the example scene |
+| `cad_setup.ms` | Assembled from calls used in real scenes; not yet run as one file |
 | `lantern_sconce_gen.py` | Generated script run in 3ds Max 2022.1; sconce measured 170 × 88 × 299 mm |
 | `probe_scene.ms`, `probe_geometry.ms` | Run in 3ds Max 2022.1 |
 | `render_check.ms`, `closeup_render.ms`, `backup.ms` | Assembled from calls used in real renders; not yet run as standalone files |

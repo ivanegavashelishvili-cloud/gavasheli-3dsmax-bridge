@@ -1,6 +1,6 @@
 -- layers_sort.ms : create the scene's layer structure and put every object on its layer automatically.
--- Run after every stage (and after the user merges models). Undoable. NOT YET RUN as one file; built from the
--- layer calls used in real scenes (003, 959, 1230).
+-- Run after every stage (and after the user merges models). Undoable. Run in 3ds Max 2022.1 on the example plan:
+-- prefixed objects and cameras moved, room sublayers created, an unprefixed object listed.
 --   by prefix:  CAD_ stays under 00_CAD_References | ARCH_Ceiling_* -> 01_ARCH_Ceilings | ARCH_ -> 01_ARCH_Walls_Floors_Ceilings
 --               OPEN_ -> 02_ARCH_Doors_Windows | FURN_, GRP_ -> 03_FURN_Main | DEC_ -> 04_DECOR_Props
 --               LGT_ -> 05_LGT_Lights | CAM_ -> 06_CAM_Cameras

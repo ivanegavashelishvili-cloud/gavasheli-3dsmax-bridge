@@ -1,5 +1,5 @@
--- scene_checks.ms : read-only verification before reporting a stage (NOT YET RUN as one file; each check was
--- used separately in real scenes). Prints CHECK lines; fix every FAIL before reporting.
+-- scene_checks.ms : read-only verification before reporting a stage. Run in 3ds Max 2022.1 + Corona 14 on the
+-- example plan (all checks OK). Prints CHECK lines; fix every FAIL before reporting.
 (
 -- SETTINGS --------------------------------------------------------------
 local FLOOR_Z = 0.0          -- finished slab level; floor finishes sit on it
@@ -41,7 +41,8 @@ for m in sceneMaterials do for t in (getClassInstances BitmapTexture target:m) w
 for t in (getClassInstances CoronaBitmap) where (try (t.filename != "" and not (doesFileExist t.filename)) catch false) do appendIfUnique miss t.filename
 for f in miss do format "CHECK|WARN|missing bitmap|%\n" f to:ClaudeOut
 -- 6. materials that are not Corona
-for m in sceneMaterials where not (matchPattern ((classOf m) as string) pattern:"Corona*" or classOf m == Multimaterial) do format "CHECK|WARN|non-Corona material|%|%\n" m.name (classOf m) to:ClaudeOut
+-- class names can carry a prefix (Corona 14 reports "_CoronaPhysicalMtl"), so match anywhere in the name
+for m in sceneMaterials where not (matchPattern ((classOf m) as string) pattern:"*Corona*" or classOf m == Multimaterial) do format "CHECK|WARN|non-Corona material|%|%\n" m.name (classOf m) to:ClaudeOut
 -- 7. bounding-box overlaps between architecture and furniture (rough; inspect the hits)
 local arch = for o in geometry where matchPattern o.name pattern:"ARCH_Ceiling_*" collect o
 local furn = for o in geometry where o.layer.name == "03_FURN_Main" collect o
