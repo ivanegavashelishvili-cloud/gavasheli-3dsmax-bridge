@@ -10,6 +10,8 @@
 - Skill covers asset fitting and clay render preparation.
 - `layers_sort.ms`: automatic layer structure and sorting by prefix or type, per-room sublayers.
 - Icon (`assets/icon.svg`, PNG 64–512). No Georgian text in the skills.
+- The repository is a Claude plugin (`.claude-plugin/plugin.json` with the icon, `marketplace.json`).
+- Overview presentation: `docs/GAVASHELI_3ds_Max_Bridge.pdf`.
 
 ## 0.1.0 — 2026-12
 - Folder bridge with configurable root, `shotlib.ms`.

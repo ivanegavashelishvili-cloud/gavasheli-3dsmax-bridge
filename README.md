@@ -19,6 +19,16 @@ Everything here came out of real residential interior projects: each recipe was 
 client review, and each trap in
 [`maxscript-pitfalls.md`](skills/3dsmax-bridge-modeling/references/maxscript-pitfalls.md) caused a real failure first.
 
+**Overview:** [presentation (PDF, 12 slides)](docs/GAVASHELI_3ds_Max_Bridge.pdf)
+
+## Install as a plugin
+
+- Claude Code: `/plugin install gavasheli-3dsmax-bridge --marketplace ivanegavashelishvili-cloud/gavasheli-3dsmax-bridge`
+- Claude app: download `gavasheli-3dsmax-bridge.plugin` from the Releases page (or zip this repository) and add it
+  under Plugins › Add › Upload plugin.
+
+The plugin holds both skills, the bridge script and the icon.
+
 ## What Claude can do with it
 
 - **Build an interior from a plan**: import the DWG into frozen `00_CAD_*` layers, read the splines, and generate

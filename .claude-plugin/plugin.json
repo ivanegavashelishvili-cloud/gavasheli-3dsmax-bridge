@@ -1,0 +1,11 @@
+{
+  "name": "gavasheli-3dsmax-bridge",
+  "version": "0.2.0",
+  "description": "Let Claude build, edit, check and light archviz interiors in a live 3ds Max + Corona session through a folder bridge: a full interior from a CAD plan, detailed modeling, automatic layers, cameras, clay checks and Corona lighting.",
+  "author": { "name": "Ivane Gavashelishvili" },
+  "homepage": "https://github.com/ivanegavashelishvili-cloud/gavasheli-3dsmax-bridge",
+  "repository": "https://github.com/ivanegavashelishvili-cloud/gavasheli-3dsmax-bridge",
+  "license": "MIT",
+  "keywords": ["3ds max", "corona", "archviz", "interior", "maxscript", "cad", "rendering"],
+  "icon": "./assets/icon-512.png"
+}

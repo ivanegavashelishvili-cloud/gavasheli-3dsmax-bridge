@@ -1,0 +1,11 @@
+{
+  "name": "gavasheli",
+  "owner": { "name": "Ivane Gavashelishvili" },
+  "plugins": [
+    {
+      "name": "gavasheli-3dsmax-bridge",
+      "source": "./",
+      "description": "Claude in a live 3ds Max + Corona session: interiors from CAD plans, detailed modeling, layers, cameras, clay checks, lighting."
+    }
+  ]
+}
