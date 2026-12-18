@@ -21,6 +21,12 @@ client review, and each trap in
 
 **Overview:** [presentation (PDF, 12 slides)](docs/GAVASHELI_3ds_Max_Bridge.pdf)
 
+| Plan data in | One welded wall poly with Material IDs |
+| --- | --- |
+| ![Plan generated from the example data: floor lines entering doors to mid-wall, skirting cut at doors and a wardrobe, a tiled bathroom](docs/images/plan.png) | ![Generated walls coloured by Material ID: interior, facade, window reveals, door reveals, hidden tops](docs/images/walls-material-ids.png) |
+| **Bathroom tiles with openings cut** | **The example plan built in 3ds Max 2022 (ceilings hidden)** |
+| ![Two generated bathroom tile walls: one with a door cut from the floor, one with a window hole](docs/images/bathroom-tiles.png) | ![Viewport of the example scene built through the bridge in 3ds Max 2022: walls with openings, window with a mullion, tiled floors, skirting](docs/images/test-scene-3dsmax.png) |
+
 ## Install as a plugin
 
 - Claude Code: `/plugin install gavasheli-3dsmax-bridge --marketplace ivanegavashelishvili-cloud/gavasheli-3dsmax-bridge`
