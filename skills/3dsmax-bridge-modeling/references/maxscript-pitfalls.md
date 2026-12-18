@@ -11,6 +11,8 @@ Tested on 3ds Max 2022.1 (maxVersion 24000) with Corona 13/14.
 | `undo "x" on ( ... )` around a whole build | Any error rolls back **everything** inside the block, including the parts that worked | One `undo "Claude Scene Build" on (...)` per section, each section in `try/catch` that prints its error |
 | `fileIn` inside a `( ... )` block | Functions from the file are not callable in that block ("Call needs function or class, got: undefined") | Put `fileIn @"...\lib_build.ms"` on its own line **before** the opening parenthesis of the script |
 | `if ... then ... else` as an expression | Works (`local z = if k == 1 then a else b`) | Keep both branches the same type |
+| A recursive `fn` defined inside the script body | "No outer local variable references" | Declare it `global` at the top of the script |
+| Settings as `local` at the very top of a file, outside `( )` | Not reliable | Put the SETTINGS block inside the script's outer parenthesis |
 
 ## Geometry
 
@@ -29,6 +31,16 @@ Tested on 3ds Max 2022.1 (maxVersion 24000) with Corona 13/14.
 | Scaling a group of objects | Scaling parent and child doubles the scale on the child | Only transform nodes whose parent is not in the set: `o.transform = o.transform * (transMatrix -piv) * (scaleMatrix s) * (transMatrix piv)` |
 | `intersectRay` at a corner | Misses (returns `undefined`) when the ray passes a chamfer or the wall end | Offset the ray origin a few mm into the face, and keep a fallback value |
 | Coplanar surfaces (sink walls in a counter hole) | Z-fighting / flicker | Inset the inner object 0.5 mm |
+| Group head `.min` / `.max` | Can be stale after children move | Measure the children (`shGroupPivot`) |
+| Cloning a whole group hierarchy | Copies lose the hierarchy or the head | `maxOps.cloneNodes nodes cloneType:#instance newNodes:&nn`; the new head is the node with `parent == undefined` |
+| Chamfer on a grid-built poly | Flat (coplanar) edges get chamfered too | `useminangle = true`, `minangle = 20` |
+| Chamfer properties | `chamfertype 0` = Quad; `miteringType 1` = Radial | Read back with `getPropNames` once per Max version |
+| FloorGenerator properties | `length`, `width`, `Length_R`, `Width_R`, `Extrude`, `Bevel`, `DoExtrude`, `DoBevel`, `Outline`, `MinRowOffset`, `MaxRowOffset`, `GroutLength`, `GroutWidth` | Set them inside `try` |
+| FloorGenerator on lines with many points | Very slow or fails on big open-plan outlines | Plain 3–4 mm Extrude for large spaces |
+| Sweep bar profile | `CurrentBuiltInShape = 2`, then `sw[#Bar_Section].value` length/width | Check which side of the line the bar lands (`PivotAlignment`) |
+| Spline knots under FloorGenerator | `getKnotPoint` / `setKnotPoint` + `updateShape` still work | Edit the shape, not the modifier result |
+| ProBoolean subtraction | — | `ProBoolean.createBooleanObjects base cutter 2 2 0`, then `convertToPoly base`; only on small objects |
+| `importFile dwg #noPrompt` | Merges into the scene; DWG text arrives as splines | Import, then move the new layers under `00_CAD_References` |
 
 ## Materials
 
@@ -48,11 +60,18 @@ Tested on 3ds Max 2022.1 (maxVersion 24000) with Corona 13/14.
 | `CoronaCam` with a target | `CoronaCam targeted:true pos:[...]` then `cc.target.pos = [...]`; delete both after |
 | Render settings left changed | Save `progressive_timeLimit` and `mtlOverride_enabled` before, restore after |
 | Blank 5 KB renders | PC locked or display asleep |
+| Black `ClaudeShot` | The screen is locked; viewport capture needs an active display | Ask the user to unlock, or use a small Corona test render |
+| `viewport.setType` back to `#view_camera` after looking through a camera | Opens a modal dialog and blocks the bridge | Do not restore a camera viewport type by script; restore `viewport.setTM` only |
+| Shots look dark or noisy in Nitrous | Corona lights drive the viewport; ceilings face down and read black | For shots: `hideByCategory.cameras = true`, `clearSelection()`, `viewport.SetRenderLevel #smoothhighlights`, hide ceilings for top views, restore everything after |
+| `CoronaBitmap` in the viewport | Not displayed | Use a Bitmaptexture when the user needs to see the map in the viewport |
+| A camera inside a wall | Renders black | Check the eye against the walls; use clipping instead |
 | The user saved "the new render" but it shows the old state | Saving from the VFB can save an older history image; check the file's modification time and look at it before sending |
 
 ## Files
 
 | Trap | Do this |
 | --- | --- |
+| Max crashed and the reopened file has a group moved or rotated | Compare positions with the last report and restore them before continuing |
+| Models from the user's other PC | Bitmap paths point to the other machine; list them and relink (`scene_checks.ms`) |
 | `saveMaxFile newPath` switches the open file to the copy | `saveMaxFile path useNewFile:false quiet:true` for backups |
 | Editing the wrong scene | Guard: `if maxFileName != "X.max" do throw ...` |

@@ -10,19 +10,38 @@ The toolkit has three parts:
 | Part | What it is |
 | --- | --- |
 | [`bridge/`](bridge/) | A ~70-line MAXScript that runs inside 3ds Max and executes `.ms` files dropped into a folder, writing results back. No plugin, no socket, no MCP server. |
-| [`skills/3dsmax-bridge-modeling/`](skills/3dsmax-bridge-modeling/) | A Claude skill: bridge protocol, scene probing, safe edits, detailed furniture/fixture modeling from references, clay and close-up checks, and a list of MAXScript traps that broke real scenes. |
+| [`skills/3dsmax-bridge-modeling/`](skills/3dsmax-bridge-modeling/) | A Claude skill: a full interior from a CAD plan (layers, welded walls with openings, slabs, ceilings, floors, skirting, bathroom tiles, windows, doors, vitrage, beams), detailed furniture and fixtures from references, asset fitting, cameras, clay and close-up checks, and the MAXScript traps that broke real scenes. |
 | [`skills/corona-interior-lighting/`](skills/corona-interior-lighting/) | A Claude skill for daylight/HDRI, artificial light, tone mapping with read-back checks, exposure measurement and LightMix. |
 
 Everything here came out of real residential interior projects: each recipe was rendered and accepted in
 client review, and each trap in
 [`maxscript-pitfalls.md`](skills/3dsmax-bridge-modeling/references/maxscript-pitfalls.md) caused a real failure first.
 
+## What Claude can do with it
+
+- **Build an interior from a plan**: import the DWG into frozen `00_CAD_*` layers, read the splines, and generate
+  the shell: all walls as one closed, welded Editable Poly with openings and Material IDs (interior, facade,
+  window and door reveals, hidden faces) and a non-collapsed Chamfer; a floor slab; a separate ceiling per room;
+  floor lines that close across doors at mid-wall with FloorGenerator or Extrude floors; skirting cut at doors,
+  floor-level windows and wardrobes; bathroom wall tiles on every wall face with openings cut out; window frames
+  and glass.
+- **Doors, vitrage, facades, beams**: fit the user's own door model to every opening without scaling it,
+  build glass partitions with fluted glass, detailed curtain-wall bays, beams split at every support.
+- **Detailed modeling** from photos and product sheets: counters with integrated sinks, raised-panel or slatted
+  cabinet fronts, wardrobes, desks, shower glass with real hardware, windows, lanterns and sconces at real size,
+  drapes, framed art.
+- **Fit furniture** with uniform scale only, on the floor, aligned to walls with real clearances.
+- **Cameras** like an interior photographer: CoronaCam, standard aspect ratios, two-point perspective.
+- **Check its own work**: closed meshes, no intersections, clay renders and close-ups, missing bitmaps.
+- **Light it** with the lighting skill: sun or HDRI aimed through the windows, LEDs and practicals, measured
+  exposure, LightMix.
+
 ## Requirements
 
 - Windows, 3ds Max 2021 or 2022 (the bridge also ran on 2026), Corona 13 or 14.
 - Claude with file access to the bridge folder: Claude Code on the same PC, or Claude in the desktop app with
   the folder connected.
-- Python 3 with `numpy` for `lantern_sconce_gen.py`; `numpy` and `Pillow` for the lighting skill's checks.
+- Python 3 with `numpy` for `plan_to_shell.py` and `lantern_sconce_gen.py`; `numpy` and `Pillow` for the lighting skill's checks.
 
 ## Quick start
 
@@ -44,6 +63,9 @@ client review, and each trap in
 | --- | --- |
 | Bridge | Daily use, 3ds Max 2021/2022/2026 |
 | `lib_build.ms` (13 helpers) | `tests/lib_selftest.ms`, 3ds Max 2022.1, all pass |
+| `lib_shell.ms` | Functions taken from scripts that built real scenes; `shFitToOpening` is a generalised version of a tested door-fitting function and has not been run in this form |
+| `plan_to_shell.py` | Wall mesh verified closed and manifold in Python on test plans; its MAXScript uses the tested functions, but the generated file has not been run in 3ds Max yet (the original generator was lost; this is a rewrite) |
+| `cad_setup.ms`, `scene_checks.ms` | Assembled from calls used in real scenes; not yet run as standalone files |
 | `lantern_sconce_gen.py` | Generated script run in 3ds Max 2022.1; sconce measured 170 × 88 × 299 mm |
 | `probe_scene.ms`, `probe_geometry.ms` | Run in 3ds Max 2022.1 |
 | `render_check.ms`, `closeup_render.ms`, `backup.ms` | Assembled from calls used in real renders; not yet run as standalone files |

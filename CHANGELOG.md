@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0 — 2026-12
+- Full interior from a CAD plan: `references/shell-from-cad.md` (every rule refined in real projects: walls,
+  openings, slabs, ceilings, floors, skirting, bathroom tiles, windows, doors, vitrage and facades, beams,
+  exposed ceilings, materials), `scripts/python/plan_to_shell.py` + `example_plan.json`,
+  `scripts/maxscript/lib_shell.ms`, `cad_setup.ms`, `scene_checks.ms`.
+- `references/cameras.md`; recipes 10–18 (shower glass hardware, fluted glass doors, slatted vanities,
+  wardrobes, desk, curved cladding, niches, pendants, ceiling recesses); more MAXScript traps.
+- Skill covers asset fitting and clay render preparation.
+
 ## 0.1.0 — 2026-12
 - Folder bridge with configurable root, `shotlib.ms`.
 - Skill `3dsmax-bridge-modeling`: conventions, bridge protocol, MAXScript traps, 9 recipes, `lib_build.ms`

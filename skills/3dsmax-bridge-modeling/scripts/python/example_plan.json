@@ -1,0 +1,23 @@
+{
+  "scene": "MyScene.max",
+  "levels": {"floor": 0, "ceiling": 3130, "slab": 200},
+  "walls": [
+    [0, 0, 8000, 250], [0, 5750, 8000, 6000], [0, 0, 250, 6000], [7750, 0, 8000, 6000],
+    [4000, 250, 4120, 5750], [4120, 3000, 7750, 3100]
+  ],
+  "openings": [
+    {"name": "D01", "type": "door", "rect": [4000, 4000, 4120, 4900], "sill": 0, "head": 2100},
+    {"name": "D02", "type": "door", "rect": [4000, 1000, 4120, 1800], "sill": 0, "head": 2100},
+    {"name": "D03_Entrance", "type": "door", "rect": [0, 2500, 250, 3400], "sill": 0, "head": 2100},
+    {"name": "W01", "type": "window", "rect": [1000, 0, 3000, 250], "sill": 0, "head": 2700, "mullions": 1},
+    {"name": "W02", "type": "window", "rect": [7750, 4000, 8000, 5200], "sill": 900, "head": 2700},
+    {"name": "W03", "type": "window", "rect": [7750, 1000, 8000, 1600], "sill": 1200, "head": 2700}
+  ],
+  "rooms": [
+    {"name": "Living", "pt": [2000, 3000], "floor": "floorgen"},
+    {"name": "Bedroom", "pt": [6000, 4500], "floor": "sample:SAMPLE_Floor_Parquet"},
+    {"name": "Bath", "pt": [6000, 1500], "floor": "floorgen", "ceiling": 2800, "tiles": true, "skirting": false}
+  ],
+  "skirting_cuts": [[5000, 5150, 7000, 5750]],
+  "options": {"floor_thickness": 4, "skirting_h": 80, "skirting_t": 12, "tile_offset": 1, "wall_chamfer": 4}
+}

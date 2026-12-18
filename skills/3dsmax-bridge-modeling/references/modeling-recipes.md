@@ -1,7 +1,8 @@
 # Modeling recipes (accepted in client review)
 
-Each recipe was built through the bridge in a real residential bathroom scene, rendered, and accepted in
-client review. Coordinates in the examples are from that scene; read them as patterns. Helper names
+Each recipe was built through the bridge in real residential and office scenes, rendered, and accepted in
+client review. Shell rules (walls, floors, skirting, tiles, windows, doors, facades) are in
+`shell-from-cad.md`. Coordinates in the examples are from that scene; read them as patterns. Helper names
 (`cbBox`, `cbAttachAll`, …) are in `scripts/maxscript/lib_build.ms`. Full scripts are in `examples/`.
 
 ## 1. Chunky stone counter, no overhang, integrated sink, drawer each side
@@ -97,3 +98,63 @@ Move `pos` and `target.pos` by the same vector along the view axis and reduce `c
 distance. Before moving, compute what leaves the frame: with a horizontal FOV `f`, a point at lateral offset
 `dx` and depth `d` is visible when `abs(dx)/d < tan(f/2)`. Tell the user what will be cropped (for example
 the window on the far side) before they send the image to a client.
+
+## 10. Frameless shower glass with hardware
+
+Never a bare glass panel: the user always wants the metal hardware.
+`lib_shell.ms`: build in a frame on the floor (`shFrameTM origin direction`), glass 10 mm (`shGlassPanel`,
+2200 high, 14 mm above the floor), hardware into one array, then `shJoin` it into `FURN_Shower_<Room>_Hardware`.
+- Walk-in panel: two wall clamps (z 400 and 1800) and a stabiliser bar to the side wall at about 2150
+  (`shWallBar`), or a ceiling rod (`shCeilRod`).
+- Corner enclosure: side panel + fixed panel with clamps, a 700 door hinged on the fixed panel with two
+  glass-to-glass hinges (z 300 and 1900), a back-to-back pull handle at 1050, a header bar over the door.
+- Materials: `MTL_Glass_Shower` (CoronaPhysicalMtl, IOR 1.52, not thin) and `MTL_Shower_Metal` (metal, roughness
+  0.18, or brushed inox / black per brief). Group `GRP_Shower_<Room>`, pivot at the base.
+- No curtain or other object inside the shower zone.
+
+## 11. Glass door or partition in a slim metal frame, fluted glass
+
+Frame from boxes 30–50 mm, the leaf frame inside it, fluted glass with `shFluted` (pitch about 20, depth 3–4,
+thickness 8) in the frame rebate, a long pull handle. Same profile for fixed partitions, up to the agreed height.
+
+## 12. Vanity front with slats (from a product photo)
+
+40 mm vertical slats with three 2.5 mm grooves each, R250 rounded ends on the cabinet, module joints 25 | 90 | 25,
+a 25 mm black gola profile under the top, top overhang 12 mm. Build one slat profile as a spline, extrude, then
+array; attach per module. Ribbed variant: a continuous R15.5 half-round rib profile extruded over the drawer
+fronts.
+
+## 13. Wardrobe from a reference photo
+
+Doors about 615 wide full height (floor clearance for a recessed plinth 100 high, set back 50), an open oak niche
+(420 clear, 5 shelves) with LED strips at both sides (CoronaLightMtl strips, see the lighting skill), split round
+oak handles Ø240 at 1050, two rows of oak shaker drawers (inset 55, recess 6). The skirting is cut behind it.
+For open sections: sides, back partition, top, bottom, recessed plinth, shelves at the heights the drawing
+gives.
+
+## 14. Desk with a waterfall leg
+
+Oak top 50 thick at 750, a 50 mm waterfall leg at the window end notched around the skirting, a hanging 2-drawer
+block (430 wide, z 460–700) at the other end, a recessed rail 130 high under the top. A slat band above
+(72 slats 12/12, 18 deep) in wall colour when the reference shows one. Move the chair into the knee space.
+
+## 15. Curved wall clad in wood panels
+
+Split the curved wall face into panels with 6 mm joints, from 24 mm above the floor to the ceiling line, each
+panel a segment of the arc extruded to 18–20 mm; round primitives on the same feature get 32–64 sides.
+
+## 16. Wall niche with a coloured lining and LED
+
+Line the back, sides and soffit (separate objects, one colour), add a front portal frame, and LED strips on both
+jambs and along the top (light-material strips, emitter hidden from the camera).
+
+## 17. Pendant lights in a row
+
+Model one pendant (body, cable to the ceiling, canopy) with a Corona light inside, then place **instances**
+(`GRP_LGT_Pendant_NN` on `05_LGT_Lights`). Check the canopy is on the current ceiling after any height change.
+
+## 18. Ceiling recesses for lights and curtains
+
+On the room's own ceiling slab only: downlight holes Ø60 × 50 deep, an LED slot 80 deep over the vanity (open to
+the wall), a curtain pocket 100 wide × 80 deep along the window. Cutters are boxes and cylinders, `shCut` with
+ProBoolean, then convert to poly; report the depths. Lights 5–10 mm below the recess.

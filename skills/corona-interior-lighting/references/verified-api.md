@@ -118,7 +118,7 @@ Lights are created with `CoronaLight name:"LGT_..."`, then set the transform (de
 `color, intensity (1.0), texmap, texmapOn, emitLight, visibleDirect, visibleRefl, visibleRefract,
 directionality, twosidedEmission, occludeOther, affectAlpha, opacityTexmap, excludeList` (read; `color`
 and `intensity` set).
-Data point (Shote_2_Floor, LED strip 3 mm × 12 mm, warm 3000 K colour): intensity 60 was far too bright,
+Data point (residential scene, LED strip 3 mm × 12 mm, warm 3000 K colour): intensity 60 was far too bright,
 12 looked right. Start strips at 5–15.
 
 ## CoronaBitmap (HDRI)

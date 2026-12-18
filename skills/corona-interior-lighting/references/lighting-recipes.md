@@ -35,7 +35,7 @@ They move with the scene: a dark-walled room needs ~+0.5–1 EV more than a whit
 
 ## 4. Sun behind the building (project's "soft daylight" look)
 - Sun outside the windows' field (e.g. east when the windows face west), size 4, so no direct patches
-  enter; the sky does the work. Used on Shote_2_Floor.
+  enter; the sky does the work. Used on a residential bedroom scene.
 
 ## 5. Evening (dusk) with practicals
 - Sky: low or below-horizon sun, CoronaSky (blue hour) or dusk HDRI; outside 1–2 EV darker than inside.
