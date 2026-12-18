@@ -8,6 +8,8 @@
 - `references/cameras.md`; recipes 10–18 (shower glass hardware, fluted glass doors, slatted vanities,
   wardrobes, desk, curved cladding, niches, pendants, ceiling recesses); more MAXScript traps.
 - Skill covers asset fitting and clay render preparation.
+- `layers_sort.ms`: automatic layer structure and sorting by prefix or type, per-room sublayers.
+- Icon (`assets/icon.svg`, PNG 64–512). No Georgian text in the skills.
 
 ## 0.1.0 — 2026-12
 - Folder bridge with configurable root, `shotlib.ms`.

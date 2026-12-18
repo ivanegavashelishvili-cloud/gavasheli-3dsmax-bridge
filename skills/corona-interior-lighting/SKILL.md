@@ -1,6 +1,6 @@
 ---
 name: corona-interior-lighting
-description: Light interior archviz scenes in 3ds Max 2021/2022 with Corona 13/14 through the claude_max folder bridge. Covers daylight from windows (Sun+Sky or HDRI rotated to the windows), artificial and LED lighting, tone mapping, exposure checks on test renders, and LightMix. Use for "set up lighting", "day or night light", "render is too dark or burnt", "HDRI rotation", "LightMix", "განათება", "მზე", "ექსპოზიცია".
+description: Light interior archviz scenes in 3ds Max 2021/2022 with Corona 13/14 through the claude_max folder bridge. Covers daylight from windows (Sun+Sky or HDRI rotated to the windows), artificial and LED lighting, tone mapping, exposure checks on test renders, and LightMix. Use for "set up lighting", "day or night light", "render is too dark or burnt", "HDRI rotation", "LightMix". Works with requests in any language.
 ---
 
 # Corona interior lighting (3ds Max 2021/2022, Corona 13/14, folder bridge)

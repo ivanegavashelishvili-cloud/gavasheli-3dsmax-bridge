@@ -31,6 +31,8 @@ the matching elevation.
   layer), `02_ARCH_Doors_Windows`, `03_FURN_Main`, `04_DECOR_Props`, `05_LGT_Lights`, `06_CAM_Cameras`, and
   empty sublayers prepared for later content when the project is large (for example `01_ARCH_Beams`,
   `02_OPEN_Facade_Glass`, `01_ARCH_Ceiling_Services`).
+- After this stage and every later one, run `scripts/maxscript/layers_sort.ms` (with the room names in `ROOMS`):
+  every object lands on its layer, per-room sublayers exist for later content, unplaced objects are listed.
 - Read every coordinate from the CAD splines (`getKnotPoint` returns world coordinates). Never read positions
   from a screenshot.
 
@@ -176,7 +178,7 @@ points, attach them to `ARCH_Walls`, weld, and check `open:0` again.
 
 ## 13. Finish of stage 2
 
-1. One grey wire colour for every scene object (`shWireGrey`), CAD excluded.
+1. `layers_sort.ms`, then one grey wire colour for every scene object (`shWireGrey`), CAD excluded.
 2. Run `scripts/maxscript/scene_checks.ms`: closed architecture, Chamfer present, furniture on the floor,
    missing bitmaps, non-Corona materials, intersections with ceilings.
 3. Top and perspective `ClaudeShot`s of each room (hide ceilings for the top view), then the report: what was

@@ -1,6 +1,6 @@
 ---
 name: 3dsmax-bridge-modeling
-description: Build, edit and check archviz interiors in a live 3ds Max 2021/2022 + Corona session through the claude_max folder bridge. Covers a full interior from a CAD plan (CAD import and layers, one welded wall poly with openings and Material IDs, slabs, per-room ceilings, floors with FloorGenerator, skirting, bathroom wall tiles, windows, doors from a sample, vitrage and curtain walls, beams), detailed furniture and fixture modeling from references and product dimensions, asset fitting, cameras, clay checks, and the MAXScript traps that break scenes. Use for "build the scene from the plan/DWG", "model in 3ds Max", "change the scene", "clay render", "fix the window/door/vanity", "ააწყვე სცენა ნახაზიდან", "მოდელირება", "სცენაში შეცვალე", "ქლეი".
+description: Build, edit and check archviz interiors in a live 3ds Max 2021/2022 + Corona session through the claude_max folder bridge. Covers a full interior from a CAD plan (CAD import and layers, one welded wall poly with openings and Material IDs, slabs, per-room ceilings, floors with FloorGenerator, skirting, bathroom wall tiles, windows, doors from a sample, vitrage and curtain walls, beams), detailed furniture and fixture modeling from references and product dimensions, asset fitting, cameras, clay checks, and the MAXScript traps that break scenes. Use for "build the scene from the plan/DWG", "model in 3ds Max", "change the scene", "clay render", "fix the window/door/vanity". Works with requests in any language.
 ---
 
 # 3ds Max modeling through the folder bridge
@@ -37,7 +37,10 @@ If the user's project instructions say something different from this list, follo
    | `99_OLD_<Room>_Hidden` (hidden; anything you replace) | keeps its name |
 
    Object names: prefix + room + part, for example `FURN_Bath_Vanity_W_Counter`. MAXScript is case-insensitive,
-   so never use two names that differ only by letter case.
+   so never use two names that differ only by letter case. Layers are automatic: run
+   `scripts/maxscript/layers_sort.ms` after every stage and after the user merges models. It creates the
+   structure (with empty per-room sublayers when `ROOMS` is set), moves every object to its layer by prefix or
+   class, and lists the objects it could not place.
 4. **Never delete the user's geometry.** Move what you replace to a `99_OLD_<Room>_Hidden` layer and hide it.
 5. **Guard the file.** Every editing script starts with
    `if maxFileName != "<Expected>.max" do throw ("WRONG FILE: " + maxFileName)`.
@@ -157,6 +160,7 @@ pendant rows and ceiling recesses.
 | `scripts/maxscript/lib_build.ms` | no (functions only) | `fileIn` it on a line **before** the script's `(`, or paste the functions you need; self-test: `tests/lib_selftest.ms` |
 | `scripts/maxscript/lib_shell.ms` | no (functions only) | shell and detail helpers (`sh*`): welded poly, the user's Chamfer, floors, wall tiles, shower glass hardware, fluted glass, facade bays, door fitting, checks |
 | `scripts/python/plan_to_shell.py` | n/a | plan JSON → one bridge script: walls, slab, ceilings, floors, skirting, wall tiles, windows; `--check` verifies the wall mesh; example: `example_plan.json` |
+| `scripts/maxscript/layers_sort.ms` | yes (undo) | layer structure + every object on its layer by prefix/class, per-room sublayers, report of unsorted objects; `DRY_RUN` to preview |
 | `scripts/maxscript/cad_setup.ms` | yes | stage 1: DWG import, CAD layers, scene layers, spline dump |
 | `scripts/maxscript/scene_checks.ms` | no | stage 5: closed architecture, Chamfer, furniture on the floor, bitmaps, materials, ceiling clashes |
 | `scripts/maxscript/probe_scene.ms` | no | edit the PATTERNS list |
