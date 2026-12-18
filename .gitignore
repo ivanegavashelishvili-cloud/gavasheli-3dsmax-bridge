@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.max
+*.bak
+*.tmp
+outbox/
+inbox/
+done/
+.DS_Store
+Thumbs.db
