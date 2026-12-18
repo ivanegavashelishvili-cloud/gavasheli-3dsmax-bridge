@@ -50,6 +50,14 @@ The plugin holds both skills, the bridge script and the icon.
 - **Light it** with the lighting skill: sun or HDRI aimed through the windows, LEDs and practicals, measured
   exposure, LightMix.
 
+## Works with
+
+- **The folder bridge in this repository** (no install in Max, 3ds Max 2021–2026): Claude in the desktop or web
+  app with the `claude_max` folder connected, or Claude Code on the same PC.
+- **A 3ds Max MCP server you already use**: Autodesk's own (3ds Max 2027.3), Max Ultra MCP, 3dsmax-mcp or
+  another with a MAXScript or Python tool. The skills send the same scripts through it
+  ([`other-bridges.md`](skills/3dsmax-bridge-modeling/references/other-bridges.md)).
+
 ## Requirements
 
 - Windows, 3ds Max 2021 or 2022 (the bridge also ran on 2026), Corona 13 or 14.

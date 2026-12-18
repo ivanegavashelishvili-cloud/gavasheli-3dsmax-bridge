@@ -6,7 +6,9 @@ description: Build, edit and check archviz interiors in a live 3ds Max 2021/2022
 # 3ds Max modeling through the folder bridge
 
 You drive a live 3ds Max session by writing MAXScript files into the bridge's `inbox\` and reading the result
-from `outbox\`. Read `references/bridge-protocol.md` once per session. Read `references/maxscript-pitfalls.md`
+from `outbox\`. Read `references/bridge-protocol.md` once per session. If the user has a 3ds Max MCP server
+instead of the folder bridge (Autodesk's, Max Ultra, 3dsmax-mcp or another), read `references/other-bridges.md`
+and run the same scripts through it. Read `references/maxscript-pitfalls.md`
 before writing any script that edits geometry. Reuse the helpers in `scripts/maxscript/lib_build.ms` and
 `scripts/maxscript/lib_shell.ms` and the patterns in the references instead of reinventing them.
 

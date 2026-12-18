@@ -12,6 +12,7 @@
 - Icon (`assets/icon.svg`, PNG 64–512). No Georgian text in the skills.
 - The repository is a Claude plugin (`.claude-plugin/plugin.json` with the icon, `marketplace.json`).
 - Overview presentation: `docs/GAVASHELI_3ds_Max_Bridge.pdf`.
+- Skills run through other 3ds Max MCP servers too (`references/other-bridges.md`).
 
 ## 0.1.0 — 2026-12
 - Folder bridge with configurable root, `shotlib.ms`.

@@ -10,6 +10,9 @@ conventions still apply: reply in the user's language, wrap scene edits in `undo
 no saving without permission, sequential bridge numbers (check the highest in `done` and `outbox` first), and
 stopping after each stage.
 
+With a 3ds Max MCP server instead of the folder bridge, run the same scripts as
+`3dsmax-bridge-modeling`'s `references/other-bridges.md` says.
+
 Read `references/verified-api.md` before writing any Corona MAXScript. Every name in it was read from the
 user's own Corona 14 / 3ds Max 2022.1. Do not guess property names. For anything not listed there, run a
 probe (`scripts/maxscript/probe_lighting.ms`) and read the real names first.
